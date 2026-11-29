@@ -1,0 +1,71 @@
+- id: patio_decoration_christmastree
+  alias: Terrasse dekorationer juletræ
+  description: |
+    Styrer dekorationsbelysningen på juletræet på terrassen efter tidspunkt og sæson.
+  mode: queued
+  max: 10
+  trace:
+    stored_traces: 20
+
+  triggers:
+    - trigger: state
+      entity_id:
+        - binary_sensor.home_light_ambience_morning
+        - binary_sensor.home_light_ambience_evening
+
+  conditions:
+    - condition: not
+      conditions:
+        - condition: state
+          entity_id: light.patio_decoration_christmastree
+          state: "unknown"
+
+  actions:
+    - choose:
+        - conditions:
+            - condition: state
+              entity_id: binary_sensor.home_light_ambience_evening
+              state: "on"
+            - condition: state
+              entity_id: sensor.home_light_ambience
+              state: christmas
+          sequence:
+            - action: script.light_turn_on_effect
+              data:
+                entity_id: light.patio_decoration_christmastree
+                entity_id_mode: select.patio_decoration_christmastree_1_mode
+                effect: Sparkle
+
+        - conditions:
+            - condition: state
+              entity_id: binary_sensor.home_light_ambience_evening
+              state: "on"
+            - condition: state
+              entity_id: sensor.home_light_ambience
+              state: new_years
+          sequence:
+            - action: script.light_turn_on_effect
+              data:
+                entity_id: light.patio_decoration_christmastree
+                entity_id_mode: select.patio_decoration_christmastree_1_mode
+                effect: Rainbow
+
+        - conditions:
+            - condition: state
+              entity_id: binary_sensor.home_light_ambience_morning
+              state: "on"
+            - condition: state
+              entity_id: sensor.home_light_ambience
+              state: christmas
+          sequence:
+            - action: light.turn_on
+              target:
+                entity_id: light.patio_decoration_christmastree
+              data:
+                brightness_pct: 70
+                rgb_color: [0, 180, 30]
+
+      default:
+        - action: light.turn_off
+          target:
+            entity_id: light.patio_decoration_christmastree
