@@ -15,6 +15,3 @@
       window_timer: timer.emils_room_air_purifier_window_timer
       window_duration: "00:10:00"
       target_temperature: sensor.emils_room_target_temperature
-      angle_low: 155
-      angle_high: 225
-      angle_off: 225
