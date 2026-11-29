@@ -12,7 +12,7 @@ rest:
     scan_interval: 600
 
     sensor:
-      - name: "Smart-Me Kamstrup Omnipower Meter"
+      - name: "Hjem EL måler"
         unique_id: home_electricity_meter
         unit_of_measurement: "kWh"
         device_class: energy

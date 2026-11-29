@@ -33,7 +33,7 @@
             - action: script.light_turn_on_effect
               data:
                 entity_id: light.patio_decoration_christmastree
-                entity_id_mode: select.patio_decoration_christmastree_1_mode
+                entity_id_mode: select.patio_decoration_christmastree_mode
                 effect: Sparkle
 
         - conditions:
@@ -47,7 +47,7 @@
             - action: script.light_turn_on_effect
               data:
                 entity_id: light.patio_decoration_christmastree
-                entity_id_mode: select.patio_decoration_christmastree_1_mode
+                entity_id_mode: select.patio_decoration_christmastree_mode
                 effect: Rainbow
 
         - conditions:
