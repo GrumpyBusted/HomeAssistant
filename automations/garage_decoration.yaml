@@ -30,6 +30,7 @@
                 entity_id: light.garage_decoration
                 entity_id_mode:
                   - select.garage_decoration_1_mode
+                  - select.garage_decoration_2_mode
                 effect: Stripes
 
         - conditions:
@@ -45,6 +46,7 @@
                 entity_id: light.garage_decoration
                 entity_id_mode:
                   - select.garage_decoration_1_mode
+                  - select.garage_decoration_2_mode
                 effect: Sparkle
 
         - conditions:
@@ -60,6 +62,7 @@
                 entity_id: light.garage_decoration
                 entity_id_mode:
                   - select.garage_decoration_1_mode
+                  - select.garage_decoration_2_mode
                 effect: Rainbow
 
         - conditions:
