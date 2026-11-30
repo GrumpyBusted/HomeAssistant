@@ -62,9 +62,8 @@
               target:
                 entity_id: light.patio_decoration_christmastree
               data:
-                brightness_pct: 70
-                rgb_color: [0, 180, 30]
-
+                brightness_pct: 40
+                rgb_color: [0, 70, 5]
       default:
         - action: light.turn_off
           target:

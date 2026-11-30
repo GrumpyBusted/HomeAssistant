@@ -1492,20 +1492,19 @@ light_turn_on_effect:
       required: true
       selector:
         text: {}
-    brightness_pct:
+    brightness:
       name: Lysstyrke
-      description: Lysstyrke i procent (1-100).
-      required: false
-      default: 0
+      description: Lysstyrke (0-255).
+      default: 255
       selector:
         number:
           min: 0
-          max: 100
+          max: 255
           step: 1
-          unit_of_measurement: '%'
           mode: slider
   sequence:
   - variables:
+      brightness_value: '{{ brightness | default(255) | int }}'
       matched_effect: "{% set effects = state_attr(entity_id[0] if entity_id is sequence\n
         \ and entity_id is not string else entity_id, 'effect_list') or [] %}\n{%
         set search = effect | default('') | trim | lower %} {% set ns = namespace(match='')
@@ -1518,10 +1517,14 @@ light_turn_on_effect:
         set ns = namespace(match='') %} {% for item in effects %}\n  {% if item !=
         matched_effect and ns.match == '' %}\n    {% set ns.match = item %}\n  {%
         endif %}\n{% endfor %} {{ ns.match }}"
+  - variables:
+      current_effect: '{{ state_attr(entity_id[0], ''effect'') }}'
+      current_brightness: '{{ state_attr(entity_id[0], ''brightness'') | int(-1) }}'
   - choose:
     - conditions:
       - condition: template
-        value_template: '{{ matched_effect | trim != '''' }}'
+        value_template: "{{ \n  matched_effect | trim != '' and\n  (current_effect
+          != matched_effect or\n   current_brightness != brightness_value) \n}}"
       sequence:
       - action: light.turn_off
         target:
@@ -1530,7 +1533,7 @@ light_turn_on_effect:
         target:
           entity_id: '{{ entity_id }}'
         data:
-          brightness_pct: 10
+          brightness: '{{ brightness_value }}'
       - action: light.set_effect
         data:
           effect: '{{ reset_effect }}'
@@ -1549,13 +1552,13 @@ light_turn_on_effect:
   - choose:
     - conditions:
       - condition: template
-        value_template: '{{ brightness_pct | default(0) | int > 0 }}'
+        value_template: "{{ \n  brightness_value != current_bridhtness \n}}"
       sequence:
       - action: light.set_brightness
         target:
           entity_id: '{{ entity_id }}'
         data:
-          brightness_pct: '{{ brightness_pct | int }}'
+          brightness: '{{ brightness_value }}'
 emils_room_light_switch:
   alias: Emils værelse lys tænd og sluk
   description: Tænd og slut lys på Emils værelse, script til at blive brugt i iPhone

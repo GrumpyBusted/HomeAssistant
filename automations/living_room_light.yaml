@@ -701,7 +701,7 @@
                       - select.living_room_decoration_sofa_1_mode
                       - select.living_room_decoration_sofa_2_mode
                     effect: Stripes
-                    brightness_pct: 100
+                    brightness: 255
 
             - conditions:
                 - condition: state
@@ -718,7 +718,7 @@
                       - select.living_room_decoration_sofa_1_mode
                       - select.living_room_decoration_sofa_2_mode
                     effect: Christmas
-                    brightness_pct: 100
+                    brightness: 255
 
             - conditions:
                 - condition: state
@@ -749,7 +749,7 @@
                       - select.living_room_decoration_sofa_1_mode
                       - select.living_room_decoration_sofa_2_mode
                     effect: Stripes
-                    brightness_pct: 5
+                    brightness: 30
 
             - conditions:
                 - condition: state

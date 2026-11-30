@@ -3,7 +3,7 @@
   description: |
     Tænder Dyson Hot+Cool på Emils værelse for at varme rummet hurtigere op, når den ønskede temperatur er væsentligt højere end den aktuelle.
   use_blueprint:
-    path: air_purifier.yaml
+    path: custom/air_purifier_control.yaml
     input:
       climate: climate.emils_room_air_purifier
       mode: sensor.emils_room_air_purifier_mode
