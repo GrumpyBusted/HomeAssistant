@@ -1505,6 +1505,7 @@ light_turn_on_effect:
   sequence:
   - variables:
       brightness_value: '{{ brightness | default(255) | int }}'
+      brightness_pct: '{{ (brightness_value / 255 * 100) | round(0) | int }}'
       matched_effect: "{% set effects = state_attr(entity_id[0] if entity_id is sequence\n
         \ and entity_id is not string else entity_id, 'effect_list') or [] %}\n{%
         set search = effect | default('') | trim | lower %} {% set ns = namespace(match='')
@@ -1533,7 +1534,7 @@ light_turn_on_effect:
         target:
           entity_id: '{{ entity_id }}'
         data:
-          brightness: '{{ brightness_value }}'
+          brightness_pct: '{{ brightness_pct }}'
       - action: light.set_effect
         data:
           effect: '{{ reset_effect }}'
@@ -1552,13 +1553,13 @@ light_turn_on_effect:
   - choose:
     - conditions:
       - condition: template
-        value_template: "{{ \n  brightness_value != current_bridhtness \n}}"
+        value_template: "{{ \n  current_brightness != brightness_value \n}}"
       sequence:
       - action: light.set_brightness
         target:
           entity_id: '{{ entity_id }}'
         data:
-          brightness: '{{ brightness_value }}'
+          brightness_pct: '{{ brightness_pct }}'
 emils_room_light_switch:
   alias: Emils værelse lys tænd og sluk
   description: Tænd og slut lys på Emils værelse, script til at blive brugt i iPhone
