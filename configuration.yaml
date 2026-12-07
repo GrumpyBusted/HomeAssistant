@@ -6,11 +6,6 @@ homeassistant:
   allowlist_external_dirs:
     - /config/data
 
-http:
-  use_x_forwarded_for: true
-  trusted_proxies:
-    - 192.168.0.182
-
 python_script:
 
 # Load frontend themes from the themes folder
