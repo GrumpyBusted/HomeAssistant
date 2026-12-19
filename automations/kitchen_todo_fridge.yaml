@@ -9,24 +9,24 @@
 
   triggers:
     - trigger: numeric_state
-      entity_id: sensor.kitchen_fridge_water_filter_usage
+      entity_id: sensor.kitchen_fridge_filter_usage
       above: 95
       id: change_filter
 
     - trigger: event
       event_type: todo_item_completed
       event_data:
-        related: sensor.kitchen_fridge_water_filter_usage
+        related: sensor.kitchen_fridge_filter_usage
       id: todo_completed
 
     - trigger: state
-      entity_id: binary_sensor.kitchen_fridge_fridge_door
+      entity_id: binary_sensor.kitchen_fridge_fridge_door_open
       to: "on"
       for: 00:03:00
       id: fridge_door_open
 
     - trigger: state
-      entity_id: binary_sensor.kitchen_fridge_freezer_door
+      entity_id: binary_sensor.kitchen_fridge_freezer_door_open
       to: "on"
       for: 00:01:00
       id: freezer_door_open
@@ -57,9 +57,9 @@
               data:
                 subject: Skift køleskabsfilter
                 description: Skift vandfilteret til køleskabet, det er pladseret under bryggersvasken.
-                related_entity_id: sensor.kitchen_fridge_water_filter_usage
+                related_entity_id: sensor.kitchen_fridge_filter_usage
                 entity_id: todo.todo_smart_todo
-                is_active: "{{ states('sensor.kitchen_fridge_water_filter_usage')|int > 95 }}"
+                is_active: "{{ states('sensor.kitchen_fridge_filter_usage')|int > 95 }}"
 
         - conditions:
             - condition: trigger

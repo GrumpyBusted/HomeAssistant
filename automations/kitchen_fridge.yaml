@@ -9,22 +9,22 @@
   triggers:
     - trigger: template
       value_template: |-
-        {{ states('sensor.kitchen_fridge_fridge_temperature') | round(0) >= states('number.kitchen_fridge_fridge_temperature') | float(3) | round(0) + 2 }}
+        {{ states('sensor.kitchen_fridge_fridge_temperature') | round(0) >= states('number.kitchen_fridge_fridge_setpoint') | float(3) | round(0) + 2 }}
       id: fridge_start_boost
 
     - trigger: template
       value_template: |-
-        {{ states('sensor.kitchen_fridge_fridge_temperature') | round(0) < states('number.kitchen_fridge_fridge_temperature') | float(3) | round(0) + 2 }}
+        {{ states('sensor.kitchen_fridge_fridge_temperature') | round(0) < states('number.kitchen_fridge_fridge_setpoint') | float(3) | round(0) + 2 }}
       id: fridge_end_boost
 
     - trigger: template
       value_template: |-
-        {{ states('sensor.kitchen_fridge_freezer_temperature') | round(0) >= states('number.kitchen_fridge_freezer_temperature') | float(18) | round(0) + 2 }}
+        {{ states('sensor.kitchen_fridge_freezer_temperature') | round(0) >= states('number.kitchen_fridge_freezer_setpoint') | float(18) | round(0) + 2 }}
       id: freezer_start_boost
 
     - trigger: template
       value_template: |-
-        {{ states('sensor.kitchen_fridge_freezer_temperature') | round(0) < states('number.kitchen_fridge_freezer_temperature') | float(18) | round(0) + 2 }}
+        {{ states('sensor.kitchen_fridge_freezer_temperature') | round(0) < states('number.kitchen_fridge_freezer_setpoint') | float(18) | round(0) + 2 }}
       id: freezer_end_boost
 
   conditions: []
@@ -37,7 +37,7 @@
           sequence:
             - action: switch.turn_on
               target:
-                entity_id: switch.kitchen_fridge_power_cool
+                entity_id: switch.kitchen_fridge_rapid_fridge
 
         - conditions:
             - condition: trigger
@@ -45,7 +45,7 @@
           sequence:
             - action: switch.turn_off
               target:
-                entity_id: switch.kitchen_fridge_power_cool
+                entity_id: switch.kitchen_fridge_rapid_fridge
 
         - conditions:
             - condition: trigger
@@ -53,7 +53,7 @@
           sequence:
             - action: switch.turn_on
               target:
-                entity_id: switch.kitchen_fridge_power_freeze
+                entity_id: switch.kitchen_fridge_rapid_freezing
 
         - conditions:
             - condition: trigger
@@ -61,4 +61,4 @@
           sequence:
             - action: switch.turn_off
               target:
-                entity_id: switch.kitchen_fridge_power_freeze
+                entity_id: switch.kitchen_fridge_rapid_freezing
