@@ -36,6 +36,8 @@
   conditions: []
 
   actions:
+    - variables:
+        subject: Ryd gården efter hundene
     - choose:
         - conditions:
             - condition: trigger
@@ -49,7 +51,7 @@
           sequence:
             - action: script.create_todo_task
               data:
-                subject: Ryd gården efter hundene
+                subject: "{{ subject }}"
                 description: |-
                   Sidste gang der er samlet hundeefterladenskaber i gården var {{ as_datetime(states('input_datetime.garden_pet_waste_last_removed')).strftime('%-d/%-m-%Y kl. %H:%M') }}.
                 related_entity_id: input_datetime.garden_pet_waste_last_removed
@@ -65,18 +67,11 @@
           sequence:
             - variables:
                 existing: |-
-                  {% set todos = state_attr('todo.todo_smart_todo', 'all_todos') | default([]) | rejectattr('status', 'equalto', 'completed') | list %} 
-                  {% if todo_entity_id is not none %}
-                    {{ todos
-                      | selectattr('description', 'search', 'input_datetime.garden_pet_waste_last_removed' | trim)
-                      | map(attribute='todo_id')
-                      | list }}
-                  {% else %}
-                    {{ todos
-                      | selectattr('subject', 'equalto', subject | trim)
-                      | map(attribute='todo_id')
-                      | list }}
-                  {% endif %}
+                  {% set todos = state_attr('todo.todo_smart_todo', 'all_todos') | default([], true) | rejectattr('status', 'equalto', 'completed') | list %} 
+                  {{ todos
+                    | selectattr('subject', 'equalto', subject)
+                    | map(attribute='todo_id')
+                    | list }}
             - repeat:
                 for_each: "{{ existing }}"
                 sequence:

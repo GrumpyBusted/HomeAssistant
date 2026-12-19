@@ -5,7 +5,7 @@ charlies_room_light_desk_adjust:
   max: 10
   sequence:
   - variables:
-      light_entity: light.charlies_room_light_desk_mid
+      light_entity: light.charlies_room_light_desk_middle
       step: '{{ brightness_step | int }}'
   - action: light.turn_on
     target:
@@ -1177,8 +1177,8 @@ living_room_light_rotary:
       level: debug
   - variables:
       include:
-      - light.living_room_light_sofa_1
-      - light.living_room_light_sofa_2
+      - light.living_room_decoration_sofa_1
+      - light.living_room_decoration_sofa_2
       exclude:
       - light.living_room_smart_plug_elf_house
       - light.living_room_smart_plug_receiver_accessories
