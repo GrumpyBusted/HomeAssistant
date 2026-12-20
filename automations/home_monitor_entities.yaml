@@ -47,6 +47,8 @@
               - ".*_private_ble_device_.*"
               - ".*_lqi$"
               - '^button\..*'
+              - '^time\..*'
+              - '^event \..*'
               - '^image\.entrance_doorbell_event_image$'
               - '^number\..*_transition_time$'
               - '^person\.mosquitto$'

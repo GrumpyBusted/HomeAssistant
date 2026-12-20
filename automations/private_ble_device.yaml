@@ -13,7 +13,8 @@
         - device_tracker.anders_iphone_private_ble_device
         - device_tracker.anders_apple_watch_private_ble_device
         - device_tracker.monique_iphone_private_ble_device
-        - device_tracker.monique_apple_watch_private_ble_device
+        - device_tracker.monique_apple_watch_aluminium_private_ble_device
+        - device_tracker.monique_apple_watch_golf_private_ble_device
         - device_tracker.emil_iphone_private_ble_device
         - device_tracker.emil_apple_watch_private_ble_device
         - device_tracker.charlie_iphone_private_ble_device
