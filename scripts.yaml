@@ -1504,23 +1504,39 @@ light_turn_on_effect:
           mode: slider
   sequence:
   - variables:
-      brightness_value: '{{ brightness | default(255) | int }}'
+      primary_entity: '{{ entity_id[0] if entity_id is sequence and entity_id is not
+        string else entity_id }}'
+  - variables:
+      available_effects: '{{ state_attr(primary_entity, ''effect_list'') or [] }}'
+      brightness_value: '{{ brightness | default(255, true) | int(255) }}'
+  - variables:
       brightness_pct: '{{ (brightness_value / 255 * 100) | round(0) | int }}'
-      matched_effect: "{% set effects = state_attr(entity_id[0] if entity_id is sequence\n
-        \ and entity_id is not string else entity_id, 'effect_list') or [] %}\n{%
-        set search = effect | default('') | trim | lower %} {% set ns = namespace(match='')
-        %} {% if search != '' %}\n  {% for item in effects %}\n    {% if search in
-        (item | lower) and ns.match == '' %}\n      {% set ns.match = item %}\n    {%
-        endif %}\n  {% endfor %}\n{% endif %} {{ ns.match }}"
   - variables:
-      reset_effect: "{% set effects = state_attr(entity_id[0] if entity_id is sequence\n
-        \ and entity_id is not string else entity_id, 'effect_list') or [] %}\n{%
-        set ns = namespace(match='') %} {% for item in effects %}\n  {% if item !=
-        matched_effect and ns.match == '' %}\n    {% set ns.match = item %}\n  {%
-        endif %}\n{% endfor %} {{ ns.match }}"
+      matched_effect: "{% set search = effect | default('', true) | trim | lower %}
+        {% set ns = namespace(match='') %} {% if search != '' %}\n  {% for item in
+        available_effects %}\n    {% if search in (item | lower) and ns.match == ''
+        %}\n      {% set ns.match = item %}\n    {% endif %}\n  {% endfor %}\n{% endif
+        %} {{ ns.match }}"
   - variables:
-      current_effect: '{{ state_attr(entity_id[0], ''effect'') }}'
-      current_brightness: '{{ state_attr(entity_id[0], ''brightness'') | int(-1) }}'
+      reset_effect: "{% set ns = namespace(match='') %} {% for item in available_effects
+        %}\n  {% if item != matched_effect and ns.match == '' %}\n    {% set ns.match
+        = item %}\n  {% endif %}\n{% endfor %} {{ ns.match }}"
+  - variables:
+      current_effect: '{{ state_attr(primary_entity, ''effect'') }}'
+      current_brightness: '{{ state_attr(primary_entity, ''brightness'') | int(-1)
+        }}'
+  - if:
+    - condition: template
+      value_template: '{{ matched_effect | trim == '''' }}'
+    then:
+    - action: persistent_notification.create
+      data:
+        title: Lys-effekt blev ikke fundet
+        message: 'Ingen effekt matcher "{{ effect }}" for lyset {{ primary_entity
+          }}. Tilgængelige effekter: {{ available_effects | join('', '') }}'
+        notification_id: lys_effekt_{{ primary_entity | replace('.', '_') }}
+    - stop: Ingen effekt matcher "{{ effect }}" for {{ primary_entity }}.
+      error: true
   - choose:
     - conditions:
       - condition: template
