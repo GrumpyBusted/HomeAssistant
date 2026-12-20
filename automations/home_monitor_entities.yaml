@@ -33,7 +33,7 @@
                 entity_id: timer.home_monitor_entities_timer
               data:
                 duration:
-                  minutes: 10
+                  minutes: 20
       default:
         - action: timer.cancel
           target:
@@ -48,7 +48,7 @@
               - ".*_lqi$"
               - '^button\..*'
               - '^time\..*'
-              - '^event \..*'
+              - '^event\..*'
               - '^image\.entrance_doorbell_event_image$'
               - '^number\..*_transition_time$'
               - '^person\.mosquitto$'
